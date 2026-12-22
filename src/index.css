@@ -1,3 +1,120 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.accent.DEFAULT');
+    outline-offset: 2px;
+  }
+
+  mark {
+    background: theme('colors.marker.DEFAULT');
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+}
+
+@layer components {
+  /* Answer text: set in a serif for reading, with the extra leading serif needs */
+  .answer {
+    @apply font-serif text-[17px] text-ink;
+    line-height: 1.7;
+    max-width: 68ch;
+  }
+  .answer p + p,
+  .answer p + ul,
+  .answer p + ol,
+  .answer ul + p,
+  .answer ol + p {
+    @apply mt-3;
+  }
+  .answer ul {
+    @apply list-disc pl-6;
+  }
+  .answer ol {
+    @apply list-decimal pl-6;
+  }
+  .answer li + li {
+    @apply mt-1;
+  }
+  .answer h1,
+  .answer h2,
+  .answer h3 {
+    @apply mt-4 font-sans font-semibold;
+  }
+  .answer code {
+    @apply rounded bg-canvas px-1 font-mono text-[0.85em];
+  }
+  .answer pre {
+    @apply mt-3 overflow-x-auto rounded-md bg-ink p-3 text-[13px] text-white;
+  }
+  .answer pre code {
+    @apply bg-transparent p-0;
+  }
+  .answer table {
+    @apply mt-3 w-full border-collapse font-sans text-sm;
+  }
+  .answer th,
+  .answer td {
+    @apply border border-line px-2 py-1 text-left;
+  }
+  .answer a {
+    @apply text-accent underline;
+  }
+
+  .field-label {
+    @apply mb-1 block text-sm font-medium text-ink;
+  }
+}
+
+/* The PDF text layer is transparent text on top of the page image; only <mark> shows. */
+.react-pdf__Page__textContent mark {
+  background: rgba(255, 228, 92, 0.7);
+  color: transparent;
+  border-radius: 2px;
+  padding: 0;
+}
+.react-pdf__Page__textContent {
+  border: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.caret::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: theme('colors.ink.DEFAULT');
+  animation: caret 1s steps(1) infinite;
+}
